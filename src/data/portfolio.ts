@@ -452,10 +452,74 @@ export type ProjectContent = {
  * l'inference. Ajouter un outil = une ligne.
  */
 export const liveDemos: Record<string, string> = {
+  gameunite: "https://gameunite.app/",
   "linkedin-image-generator-api": "https://tools.chevrollier.dev/linkedin-post-generator",
 };
 
+/** Le projet mis en avant au-dessus des filtres (bannière avec capture), hors de la grille. */
+export const spotlight = { slug: "gameunite", image: "/projects/gameunite.jpg" };
+
+/** Le libellé du bouton quand le lien n'est pas une démo à essayer (par défaut : « Essayer en ligne »). */
+export const liveLabels: Record<string, Bil> = {
+  gameunite: { en: "Visit gameunite.app", fr: "Voir gameunite.app" },
+};
+
 export const projects = [
+  {
+    slug: "gameunite",
+    title: { en: "GameUnite — Couch Game Launcher", fr: "GameUnite — Lanceur de jeux pour le canapé" } as Bil,
+    description: {
+      en: "Free, open-source game launcher for the TV and the controller: Steam, Epic, GOG and a retro collection in one library, with the emulators installed and set up for you. Windows, macOS, Linux and Android, in public beta.",
+      fr: "Lanceur de jeux libre et gratuit pour la télé et la manette : Steam, Epic, GOG et une collection rétro dans une seule ludothèque, avec les émulateurs installés et réglés à ta place. Windows, macOS, Linux et Android, en bêta publique.",
+    } as Bil,
+    type: { en: "Open Source Desktop & Android App", fr: "Application Desktop & Android Open Source" } as Bil,
+    date: "Dec 2026",
+    role: { en: "Creator & sole developer", fr: "Créateur & développeur unique" } as Bil,
+    company: "Personal Project",
+    categories: ["fullstack"] as ProjectCategory[],
+    tech: ["Rust", "Tauri 2", "Svelte 5", "SQLite", "TypeScript", "Playwright"],
+    github: "https://github.com/Wabfall/GameUnite" as string | null,
+    highlight: true,
+    content: {
+      context: {
+        en: "Playing on a TV from a PC means juggling a frontend to install, emulators to configure one by one, controllers that only work for player 1 and a separate launcher for every PC store. Existing tools each solve one part: a nice interface on one side, an emulator installer on the other. The evening goes into settings instead of games.",
+        fr: "Jouer sur la télé depuis un PC, c'est jongler entre une interface à installer, des émulateurs à configurer un par un, des manettes qui ne marchent que pour le joueur 1 et un lanceur différent pour chaque store PC. Les outils existants règlent chacun une partie : une belle interface d'un côté, un installeur d'émulateurs de l'autre. La soirée passe dans les réglages au lieu des jeux.",
+      } as Bil,
+      approach: {
+        en: [
+          "Rust core on Tauri 2 with a Svelte 5 interface designed for a controller on a TV, usable with keyboard and mouse on a desk",
+          "Library scanning: 190+ systems recognised from the user's own files, Steam, Epic, GOG and 20+ launchers, import from ES-DE, Playnite and other frontends",
+          "Emulator management: 19 open-source emulators installed with SHA-256 verified downloads; controllers for players 1 to 4, graphics and RetroAchievements written before each launch",
+          "Every setting written is tracked: values changed by hand are kept, and one command restores the original files",
+          "Performance work on SQLite and virtualised rows: 3,000 games scroll at 60 fps, start-up under 2 seconds",
+          "End-to-end tests drive the real app headless (Playwright) in CI on every platform; the same harness films the promotional videos",
+          "Brand and communication kit generated from a single facts file: website in 14 languages, videos cut on the music, social posts",
+        ],
+        fr: [
+          "Cœur Rust sur Tauri 2 et interface Svelte 5 pensée pour la manette sur une télé, utilisable au clavier et à la souris sur un bureau",
+          "Analyse de la ludothèque : plus de 190 systèmes reconnus à partir des fichiers de l'utilisateur, Steam, Epic, GOG et plus de 20 lanceurs, import depuis ES-DE, Playnite et d'autres interfaces",
+          "Gestion des émulateurs : 19 émulateurs open source installés avec téléchargements vérifiés (SHA-256) ; manettes des joueurs 1 à 4, graphismes et RetroAchievements écrits avant chaque lancement",
+          "Chaque réglage écrit est suivi : les valeurs modifiées à la main sont gardées, et une commande remet les fichiers d'origine",
+          "Travail de performance sur SQLite et des rangées virtualisées : 3 000 jeux défilent à 60 images/s, démarrage en moins de 2 secondes",
+          "Tests de bout en bout qui pilotent la vraie application sans écran (Playwright), en CI sur chaque plateforme ; le même outillage filme les vidéos de présentation",
+          "Kit de marque et de communication généré depuis un seul fichier de faits : site en 14 langues, vidéos montées sur la musique, posts",
+        ],
+      } as BilArr,
+      solution: {
+        en: "One app to install: it finds the games, installs and sets up the emulators, and launches everything from the same rows, on the TV with a controller or on the desk. Same launcher on Windows, macOS, Linux and Steam Deck, Android handhelds and TV boxes (beta), with streaming from the gaming PC through Moonlight (beta).",
+        fr: "Une seule app à installer : elle trouve les jeux, installe et règle les émulateurs, et lance tout depuis les mêmes rangées, sur la télé à la manette ou au bureau. Le même lanceur sous Windows, macOS, Linux et Steam Deck, sur consoles portables et box TV Android (bêta), avec le streaming depuis le PC de jeu via Moonlight (bêta).",
+      } as Bil,
+      keyOutcome: {
+        en: "Public beta 0.5, free and open source (GPL-3.0): no account, no telemetry, no paid tier. 14 languages, presented on gameunite.app.",
+        fr: "Bêta publique 0.5, libre et gratuite (GPL-3.0) : sans compte, sans télémétrie, sans offre payante. 14 langues, présentée sur gameunite.app.",
+      } as Bil,
+      applications: {
+        en: ["Couch gaming on a TV or a Steam Deck", "PC stores and retro collection in one library", "Emulation without manual configuration", "Playing from another room by streaming"],
+        fr: ["Jouer sur la télé ou le Steam Deck", "Stores PC et collection rétro dans une seule ludothèque", "Émulation sans configuration à la main", "Jouer depuis une autre pièce en streaming"],
+      } as BilArr,
+      link: "https://gameunite.app/",
+    } as ProjectContent,
+  },
   {
     slug: "yaml-configuration-editor",
     title: { en: "YAML Configuration Editor", fr: "Éditeur de Configuration YAML" } as Bil,

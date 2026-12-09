@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { projects, liveDemos, type ProjectCategory } from "../data/portfolio";
+import { projects, liveDemos, liveLabels, spotlight, type ProjectCategory } from "../data/portfolio";
 import { useLang } from "../lib/lang";
 import { ui } from "../data/ui";
 import { SectionHeader, projectCategoryConfig } from "./Experience";
@@ -20,9 +20,11 @@ export default function Projects() {
   const { lang } = useLang();
   const [active, setActive] = useState<Filter>("data");
 
+  const star = projects.find((p) => p.slug === spotlight.slug);
+  const listed = projects.filter((p) => p !== star);
   const filtered = active === "all"
-    ? projects
-    : projects.filter((p) => p.categories.includes(active as ProjectCategory));
+    ? listed
+    : listed.filter((p) => p.categories.includes(active as ProjectCategory));
 
   const featured = filtered.filter((p) => p.highlight);
   const others   = filtered.filter((p) => !p.highlight);
@@ -42,6 +44,8 @@ export default function Projects() {
             <ArrowUpRight size={13} />
           </a>
         </p>
+
+        {star && <Spotlight project={star} />}
 
         {/* Filter bar */}
         <div className="flex flex-wrap gap-2 mb-10">
@@ -86,6 +90,49 @@ export default function Projects() {
         )}
       </div>
     </section>
+  );
+}
+
+/** The project in the spotlight: shown whatever the filter, with a capture of the real thing. */
+function Spotlight({ project }: { project: (typeof projects)[0] }) {
+  const { lang } = useLang();
+  const live = liveDemos[project.slug];
+  return (
+    <div className="mb-12 grid overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm md:grid-cols-[1fr_1.15fr]">
+      <div className="flex flex-col p-7">
+        <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          {ui.projects.spotlightBadge[lang]}
+        </span>
+        <h3 className="mb-2 text-xl font-bold leading-snug text-slate-900">{project.title[lang]}</h3>
+        <p className="mb-5 text-sm leading-relaxed text-slate-500">{project.description[lang]}</p>
+        <div className="mb-6 flex flex-wrap gap-1.5">
+          {project.tech.slice(0, 4).map((t) => (
+            <span key={t} className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">{t}</span>
+          ))}
+        </div>
+        <div className="mt-auto flex flex-wrap items-center gap-4">
+          {live && (
+            <a href={live} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-indigo-700">
+              {liveLabels[project.slug]?.[lang] ?? ui.projects.tryLive[lang]}
+              <ArrowUpRight size={14} />
+            </a>
+          )}
+          <Link to={`/projects/${project.slug}`} className="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+            {ui.projects.spotlightMore[lang]} →
+          </Link>
+          {project.github && (
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-indigo-600">
+              <GithubIcon size={12} /> GitHub
+            </a>
+          )}
+        </div>
+      </div>
+      <a href={live ?? `/projects/${project.slug}`} target={live ? "_blank" : undefined} rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" className="block bg-slate-900">
+        <img src={spotlight.image} alt="" width={1280} height={720} loading="lazy" className="h-full w-full object-cover object-left-top" />
+      </a>
+    </div>
   );
 }
 

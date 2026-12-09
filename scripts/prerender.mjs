@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, "..");
 
 const routes = [
   "/",
+  "/projects/gameunite",
   "/projects/yaml-configuration-editor",
   "/projects/log-data-visualization-platform",
   "/projects/sql-streaming-module",
