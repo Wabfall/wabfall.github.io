@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { projects, liveDemos } from "../data/portfolio";
+import { projects, liveDemos, liveLabels } from "../data/portfolio";
 import { useLang } from "../lib/lang";
 import { ui } from "../data/ui";
 import { projectCategoryConfig } from "../components/Experience";
@@ -150,7 +150,7 @@ export default function ProjectPage() {
               {liveDemos[project.slug] && (
                 <a href={liveDemos[project.slug]} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 transition-colors">
-                  {ui.projects.tryLive[lang]}
+                  {liveLabels[project.slug]?.[lang] ?? ui.projects.tryLive[lang]}
                   <ExternalLink size={12} />
                 </a>
               )}

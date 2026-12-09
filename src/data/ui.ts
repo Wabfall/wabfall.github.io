@@ -45,6 +45,8 @@ export const ui = {
     others:        { en: "Other projects",        fr: "Autres projets"     } as Bil,
     viewGithub:    { en: "View on GitHub",        fr: "Voir sur GitHub"    } as Bil,
     tryLive:       { en: "Try it live",           fr: "Essayer en ligne"   } as Bil,
+    spotlightBadge: { en: "New · public beta",    fr: "Nouveau · bêta publique" } as Bil,
+    spotlightMore:  { en: "The project",          fr: "Le projet"          } as Bil,
     liveBadge:     { en: "live",                  fr: "en ligne"           } as Bil,
     viewProject:   { en: "View project →",        fr: "Voir le projet →"   } as Bil,
     internal:      { en: "Internal – code private", fr: "Interne – code privé" } as Bil,
